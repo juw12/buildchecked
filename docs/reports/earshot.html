@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build check: Earshot | BuildChecked</title>
+<meta name="description" content="Sample build check of Earshot: 6 findings from the public files, each with where, what, the fix and how sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="mark" href="../index.html">BuildChecked</a>
+<nav aria-label="Pages">
+<a href="../index.html#samples">Sample reports</a>
+<a href="../method.html">What is checked</a>
+<a href="../index.html#price">Price</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<h1>Build check: Earshot</h1>
+<p class="lead">Earshot is a sound-dose tag for a bag strap: ESP32-C3, microphone, small screen, resin shell. It is one of the checker's own designs, checked here the way a stranger's would be.</p>
+<p class="scope">Checked from the public files of <a href="https://github.com/juw12/kuping/tree/51c5d31">juw12/kuping</a> at commit 51c5d31 on 12 Dec 2026. Nothing was printed, assembled, compiled or bought.</p>
+<p class="draft"><strong>Draft sample.</strong> This report was prepared with an AI assistant from the public files, using the scripts in this repository. Juwen Lie has not yet read and signed it. Paid reports are read and signed by him before they are sent.</p>
+<h2>Result</h2>
+<p>Not ready to hand to a stranger. Two gaps would stop a first build, four more would cost time or battery life. The shell geometry holds up.</p>
+<p>6 findings, 4 things confirmed in order.</p>
+<h2>Findings</h2>
+<section class="finding"><div class="level">1. Stops a build</div><h3>The build leans on another project&#x27;s guide, and nothing links to it</h3><dl><dt>Where</dt><dd>README, Build notes (&quot;Clink&#x27;s BUILD.md, section 3&quot;, &quot;Power is Clink&#x27;s circuit&quot;); docs/parts.csv line 4; the header of firmware/earshot/earshot.ino.</dd><dt>What</dt><dd>The charger change and the whole power wiring (charger, diode, battery, 5V pin) are only in the build guide of a different repository. This repository names that file and gives no link. The first pass flags BUILD.md as named but missing.</dd><dt>Fix</dt><dd>Link the guide where it is named, and copy the six lines of power wiring into this README so the tag can be wired from one page.</dd><dt>How sure</dt><dd>High. The README and the sketch were searched for a link to the other repository: none.</dd></dl></section>
+<section class="finding"><div class="level">2. Stops a build</div><h3>A screen sold with its pin strip soldered on will not fit, and the page does not say so</h3><dl><dt>Where</dt><dd>cad/out/earshot_assembly.step, between the screen board and the battery; README, Build notes.</dd><dt>What</dt><dd>Measured 1.30 mm between the block that stands for the screen board (which already allows 1.2 mm for stubs behind the board) and the battery. The plastic bar of a standard pin strip is about 2.5 mm tall. The sister project warns about this for the same screen; this one does not.</dd><dt>Fix</dt><dd>Add one sentence to the Build notes and to the parts list: buy the screen with loose pins, or cut the pins flush and solder wires to the stubs.</dd><dt>How sure</dt><dd>High on the gap (measured in the STEP file). Medium on the strip height (general knowledge, no module measured).</dd></dl></section>
+<section class="finding"><div class="level">3. Costs time</div><h3>No line of the parts list has a link, and three parts were never looked up</h3><dl><dt>Where</dt><dd>docs/parts.csv, all 13 lines; lines 5, 6 and 7.</dd><dt>What</dt><dd>13 of 13 lines carry no shop or datasheet link. Eight prices are marked as estimates. The microphone, the light and the battery are marked &quot;not looked up&quot;: Rp 88,000 of the Rp 192,300 total. Lines 1 to 4 and 8 point to the other project&#x27;s list.</dd><dt>Fix</dt><dd>Add a link column. Look up the three parts and name a second battery that fits the bay.</dd><dt>How sure</dt><dd>High. Counted by the first-pass script and read by eye.</dd></dl></section>
+<section class="finding"><div class="level">4. Check before printing</div><h3>The battery bay is drawn at one maker&#x27;s largest cell, with nothing spare in length</h3><dl><dt>Where</dt><dd>cad/build_shell.py, bat_w, bat_h, bat_t (31 x 42 x 6.5 mm); measured 0.30 mm to the lid and 1.30 mm to the screen board.</dd><dt>What</dt><dd>Akyga&#x27;s sheet for its 603040 cell gives a largest size of 6.5 x 31 x 42.5 mm; DNK&#x27;s gives 6.0 x 30 x 42 mm. A cell at Akyga&#x27;s largest is 0.5 mm longer than the block the model allows. Above the block there is 1.5 mm to the cavity wall, which is also where the screen&#x27;s wires turn. If the cell sits on the 1 mm foam tape from the parts list, 0.3 mm is left on each side of it.</dd><dt>Fix</dt><dd>Measure the cell before printing (the parts list already asks for this), draw the bay 43 mm long, and say in the README which cell the bay was drawn for.</dd><dt>How sure</dt><dd>Medium. The two sheets were read through a search tool on 12 Dec 2026, not opened by the checker: elektronik.ropla.eu/pdf/stock/aky/aky0147.pdf and the DNK603040 specification on dnkpower.com.</dd></dl></section>
+<section class="finding"><div class="level">5. Costs accuracy</div><h3>The battery voltage is read through 220 k and 220 k with no capacitor on the pin</h3><dl><dt>Where</dt><dd>firmware/earshot/earshot.ino, wiring header and batteryPercent(); docs/parts.csv line 9.</dd><dt>What</dt><dd>The divider presents 110 k to the converter. Espressif gives the converter&#x27;s figures for the ESP32-C3 with a 100 nF capacitor on the pin. Without one, a source this weak can read low or jump. No capacitor is in the wiring or the parts list.</dd><dt>Fix</dt><dd>100 nF from GPIO0 to ground, added to the wiring header and to parts line 9.</dd><dt>How sure</dt><dd>Medium. Nothing was measured. The datasheet note was read through a search tool on 12 Dec 2026.</dd></dl></section>
+<section class="finding"><div class="level">6. Costs battery life</div><h3>The sleep estimate may leave out the light</h3><dl><dt>Where</dt><dd>README, &quot;about 0.3 mA asleep&quot;; the sketch wires the light&#x27;s supply straight to 3V3.</dd><dt>What</dt><dd>The light stays powered while the tag sleeps. Worldsemi&#x27;s sheet for the WS2812B (V5/W) gives about 0.6 mA with all three colours off, twice the README&#x27;s figure for the whole tag. The README does not say what its 0.3 mA is made of. On 640 usable mAh, 0.3 mA is about 89 days asleep and 0.9 mA is about 30. The same sheet gives 3.7 V as the lowest supply; the tag feeds it 3.3 V.</dd><dt>Fix</dt><dd>Switch the light&#x27;s supply the way the microphone&#x27;s is switched, or put the light&#x27;s standby in the estimate. Measure the sleep current on the first build.</dd><dt>How sure</dt><dd>Medium. Datasheet figure read through a search tool on 12 Dec 2026 (world-semi.com, WS2812B_V5W datasheet); nothing measured.</dd></dl></section>
+<h2>Confirmed in order</h2><ul>
+<li>16 of 16 STL files are closed surfaces; both print files fit a Form 3 class printer.</li>
+<li>Measured again from cad/out/earshot_assembly.step (13 solids, 24 neighbouring pairs): no two solids share volume.</li>
+<li>The gaps the README states were measured and agree: battery to lid 0.30 mm, battery to screen board 1.30 mm, ESP32 board to charger 0.50 mm, USB socket to the wall 0.33 mm.</li>
+<li>The touch pad is on GPIO3, a pin that can wake this chip from deep sleep; the strapping pins 2, 8 and 9 are left free.</li>
+</ul><h2>Not checked</h2><ul>
+<li>Nothing was printed or assembled. No part was bought. Prices and stock were not looked up.</li>
+<li>The sketch was not compiled in this check. The author&#x27;s record says it compiled on 12 Dec 2026 with arduino-cli 1.6.0 at 81 % of the program space.</li>
+<li>Sound accuracy, the sound port and battery life.</li>
+</ul><h2>The raw output</h2>
+<ul><li><a href="data/earshot-first-pass.md">First pass, as the script wrote it</a> (<a href="data/earshot-first-pass.json">JSON</a>)</li><li><a href="data/earshot-measured.json">Every solid and every gap measured in the assembly file</a></li></ul>
+<p class="small">Found a mistake in this report? <a href="https://github.com/juw12/buildchecked/issues/new">Say so</a>. Corrections are made in the open.</p>
+</main>
+<footer>
+<div class="wrap">
+<p>BuildChecked is a working name. Checks are made by Juwen Lie, a mechanical engineer in Batam, Indonesia
+(<a href="https://github.com/juw12">github.com/juw12</a>). The script and every sample report are public:
+<a href="https://github.com/juw12/buildchecked">github.com/juw12/buildchecked</a>.</p>
+<p>A build check reads files. It does not print, assemble, test or certify anything, and it is not a safety assessment.</p>
+</div>
+</footer>
+</body>
+</html>

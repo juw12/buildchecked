@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: What is checked, and how
+    url: https://juw12.github.io/buildchecked/method.html
+    about: The checks, how sure each finding is, and what is not checked.

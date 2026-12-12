@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build check: Thrum | BuildChecked</title>
+<meta name="description" content="Sample build check of Thrum: 5 findings from the public files, each with where, what, the fix and how sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="mark" href="../index.html">BuildChecked</a>
+<nav aria-label="Pages">
+<a href="../index.html#samples">Sample reports</a>
+<a href="../method.html">What is checked</a>
+<a href="../index.html#price">Price</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<h1>Build check: Thrum</h1>
+<p class="lead">Thrum is a screenless health band: so far a fit model of the pod and its band cradle, three resin parts. It is one of the checker's own designs, checked here the way a stranger's would be.</p>
+<p class="scope">Checked from the public files of <a href="https://github.com/juw12/denyut/tree/d0ccfeb">juw12/denyut</a> at commit d0ccfeb on 12 Dec 2026. Nothing was printed, assembled, compiled or bought.</p>
+<p class="draft"><strong>Draft sample.</strong> This report was prepared with an AI assistant from the public files, using the scripts in this repository. Juwen Lie has not yet read and signed it. Paid reports are read and signed by him before they are sent.</p>
+<h2>Result</h2>
+<p>Nothing here can be built as a device yet, and the project says so. As a printed fit model it is close: two documents are out of date and three points on the print are worth settling first.</p>
+<p>5 findings, 3 things confirmed in order.</p>
+<h2>Findings</h2>
+<section class="finding"><div class="level">1. Scope</div><h3>What a stranger can make is a fit model, and the first page does not say how</h3><dl><dt>Where</dt><dd>README; the print instructions are in cad/README.md only.</dd><dt>What</dt><dd>There is no board, no parts list, no firmware and no build guide. The first pass reports the missing guide and parts list; that is correct, not a fault of the script. The three print files are real and printable.</dd><dt>Fix</dt><dd>Say &quot;fit model only&quot; in the first line, and give the README a short &quot;Print the fit model&quot; section: which three files, which resin, which way up.</dd><dt>How sure</dt><dd>High.</dd></dl></section>
+<section class="finding"><div class="level">2. Documents disagree</div><h3>The README says the files have not been through PreForm; the repository records that they have</h3><dl><dt>Where</dt><dd>README, &quot;Read this first&quot; and &quot;Next&quot;, item 2; cad/out/form3_print_plan.json (&quot;plan only&quot;). Against: cad/README.md and cad/out/resin_job.json.</dd><dt>What</dt><dd>cad/out/resin_job.json records a PreForm 3.66 run on 12 Dec 2026: four checks pass, 3 h 20 min, 16.83 mL. Two lines of the README and the plan file still say this has not happened.</dd><dt>Fix</dt><dd>Update the two README lines. Mark the plan file as replaced by the job record, in the script that writes it.</dd><dt>How sure</dt><dd>High. Read in the files.</dd></dl></section>
+<section class="finding"><div class="level">3. Check before printing</div><h3>The tightest fit is not the one the documents name</h3><dl><dt>Where</dt><dd>cad/build_band.py, pin_fit 0.05; cad/README.md and the check report say fits are 0.10 to 0.15 mm a side.</dd><dt>What</dt><dd>Measured in cad/out/thrum_assembly.step: each of the three 2.0 mm contact pins is 0.05 mm from the bottom shell all round, a 2.1 mm hole. The project&#x27;s check counts only fits between two printed parts, so this one is not listed. A printed hole that comes out 0.1 mm small will not take the pin.</dd><dt>Fix</dt><dd>List the pin fit with the others. Either open pin_fit to 0.10 or write &quot;ream to 2.1 mm&quot; into the print notes.</dd><dt>How sure</dt><dd>High on the number (measured). Low on whether it binds: only a print tells.</dd></dl></section>
+<section class="finding"><div class="level">4. Check before printing</div><h3>The recorded print job leaves support marks on the faces that must mate</h3><dl><dt>Where</dt><dd>cad/out/resin_job.json, supports; cad/out/form3_print_plan.json, keep_off.</dd><dt>What</dt><dd>The plan says to keep supports off the joint tongue, the skirt, the shoulder and the beads. The job record says 453 touchpoints run along exactly those rims and none was moved by hand. The shell joint has 0.10 mm a side. Printed as recorded, the two shells will need the marks sanded flush before they close.</dd><dt>Fix</dt><dd>Move the touchpoints off those faces in PreForm before printing, or add &quot;sand the rim marks flush&quot; to the print notes.</dd><dt>How sure</dt><dd>High that the marks are there (the author&#x27;s own record). Medium on how much work they cause.</dd></dl></section>
+<section class="finding"><div class="level">5. Small</div><h3>The bend check uses one resin&#x27;s figure and the job is set in another</h3><dl><dt>Where</dt><dd>cad/out/check_report.json, last line (Grey V4, 2.0 % of 3.0 % allowed); cad/out/resin_job.json (Grey V4.1).</dd><dt>What</dt><dd>The spring fingers are checked against Grey V4. PreForm offered only Grey V4.1 for this printer, and the job is set in that.</dd><dt>Fix</dt><dd>Look up Grey V4.1&#x27;s elongation at break and run the check with it.</dd><dt>How sure</dt><dd>High that the names differ. Not known whether the figure does.</dd></dl></section>
+<h2>Confirmed in order</h2><ul>
+<li>3 of 3 STL files are closed surfaces; all fit a Form 3 class printer.</li>
+<li>Measured again from cad/out/thrum_assembly.step (35 solids, 210 neighbouring pairs): no two solids share volume.</li>
+<li>Pod to cradle is 0.15 mm a side, as the documents say.</li>
+</ul><h2>Not checked</h2><ul>
+<li>Nothing was printed. No part was bought.</li>
+<li>The electronics selection and the power budget were read, not checked: there is no circuit to check them against.</li>
+<li>Heart-rate accuracy, battery life, sealing.</li>
+</ul><h2>The raw output</h2>
+<ul><li><a href="data/thrum-first-pass.md">First pass, as the script wrote it</a> (<a href="data/thrum-first-pass.json">JSON</a>)</li><li><a href="data/thrum-measured.json">Every solid and every gap measured in the assembly file</a></li></ul>
+<p class="small">Found a mistake in this report? <a href="https://github.com/juw12/buildchecked/issues/new">Say so</a>. Corrections are made in the open.</p>
+</main>
+<footer>
+<div class="wrap">
+<p>BuildChecked is a working name. Checks are made by Juwen Lie, a mechanical engineer in Batam, Indonesia
+(<a href="https://github.com/juw12">github.com/juw12</a>). The script and every sample report are public:
+<a href="https://github.com/juw12/buildchecked">github.com/juw12/buildchecked</a>.</p>
+<p>A build check reads files. It does not print, assemble, test or certify anything, and it is not a safety assessment.</p>
+</div>
+</footer>
+</body>
+</html>

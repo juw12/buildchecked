@@ -1,0 +1,87 @@
+{
+  "files": 27,
+  "findings": [
+    "No build guide: no BUILD or ASSEMBLY file and no build section in the README.",
+    "No parts list found as a file (parts, bom or order in a .csv or .md name).",
+    "clink/cad/build_pet.py is named in cad/README.md but is not in this repository."
+  ],
+  "ok": [
+    "3 of 3 STL files are closed surfaces."
+  ],
+  "notes": [
+    "No firmware build files found (.ino, platformio.ini, CMakeLists.txt)."
+  ],
+  "inventory": {
+    "meshes": [
+      "cad/out/thrum_bottom_shell_print.stl",
+      "cad/out/thrum_cradle_print.stl",
+      "cad/out/thrum_top_shell_print.stl"
+    ],
+    "cad": [
+      "cad/out/thrum_assembly.step",
+      "cad/out/thrum_bottom_shell.step",
+      "cad/out/thrum_cradle.step",
+      "cad/out/thrum_top_shell.step"
+    ],
+    "sketches": [],
+    "build_files": [],
+    "guides": [],
+    "parts_lists": [],
+    "licence": [
+      "LICENSE"
+    ]
+  },
+  "meshes": {
+    "cad/out/thrum_bottom_shell_print.stl": {
+      "triangles": 2582,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        34.0,
+        23.0,
+        3.3
+      ],
+      "volume_ml": 0.78,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/thrum_cradle_print.stl": {
+      "triangles": 944,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        44.9,
+        26.3,
+        4.4
+      ],
+      "volume_ml": 1.4,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/thrum_top_shell_print.stl": {
+      "triangles": 4520,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        34.0,
+        23.0,
+        6.5
+      ],
+      "volume_ml": 1.07,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    }
+  },
+  "parts": [],
+  "missing_references": {
+    "clink/cad/build_pet.py": [
+      "cad/README.md"
+    ]
+  }
+}

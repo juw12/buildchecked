@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build check: Clink | BuildChecked</title>
+<meta name="description" content="Sample build check of Clink: 2 findings from the public files, each with where, what, the fix and how sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="mark" href="../index.html">BuildChecked</a>
+<nav aria-label="Pages">
+<a href="../index.html#samples">Sample reports</a>
+<a href="../method.html">What is checked</a>
+<a href="../index.html#price">Price</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<h1>Build check: Clink</h1>
+<p class="lead">Clink is a cat-shaped pocket pet with a small screen: ESP32-C3, printed shell, firmware, build guide. It is one of the checker's own designs, checked here the way a stranger's would be.</p>
+<p class="scope">Checked from the public files of <a href="https://github.com/juw12/pocket-pet/tree/6aeb5a7">juw12/pocket-pet</a> at commit 6aeb5a7 on 12 Dec 2026. Nothing was printed, assembled, compiled or bought.</p>
+<p class="draft"><strong>Draft sample.</strong> This report was prepared with an AI assistant from the public files, using the scripts in this repository. Juwen Lie has not yet read and signed it. Paid reports are read and signed by him before they are sent.</p>
+<h2>Result</h2>
+<p>The most complete of the three. A stranger has a guide, an order sheet, print files and firmware that match their records. Two things to correct, neither stops a build.</p>
+<p>2 findings, 5 things confirmed in order.</p>
+<h2>Findings</h2>
+<section class="finding"><div class="level">1. Claim too wide</div><h3>The documents say clearances are at least 0.5 mm; four are smaller</h3><dl><dt>Where</dt><dd>clink/docs/BUILD.md, status table; README, &quot;The parts fit the shell&quot;. Against: clink/cad/out/check_report.json (&quot;all listed clearances &gt;= 0.3 mm&quot;).</dd><dt>What</dt><dd>Measured in clink/cad/out/clink_assembly.step (17 solids, 44 neighbouring pairs): the lid to the block that stands for the SuperMini&#x27;s parts 0.20 mm, the screen board to its pocket 0.25 mm, the switch lever to its slot 0.30 mm, the USB socket to its notch 0.33 mm. No two solids share volume. The 0.20 mm gap is under the project&#x27;s own 0.3 mm floor and is not among the clearances it lists.</dd><dt>Fix</dt><dd>Write the real figures in both places. Add the lid-to-board gap to the listed clearances, or open it to 0.3 mm.</dd><dt>How sure</dt><dd>High. Measured in the STEP file.</dd></dl></section>
+<section class="finding"><div class="level">2. Costs time</div><h3>In the shopping list for a pair, 8 of 13 lines have no link and an estimated price</h3><dl><dt>Where</dt><dd>clink/docs/prototype_kit_x2.csv, lines 6 to 13.</dd><dt>What</dt><dd>The page to order from, clink/docs/order_x2.md, has a link on all 12 of its lines, so a builder is not stuck. The two lists do not agree on what is linked.</dd><dt>Fix</dt><dd>Carry the links from the order page into the CSV, or point the CSV at the order page in its first line.</dd><dt>How sure</dt><dd>High. Counted by the first-pass script.</dd></dl></section>
+<h2>Confirmed in order</h2><ul>
+<li>2 of 2 STL files are closed surfaces; both fit a 180 mm bed and a Form 3 class printer.</li>
+<li>Every document, print file and path the documents name is in the repository.</li>
+<li>4 of 4 firmware files in clink/firmware/build match the SHA-256 written in compile_report.json; both flash manifests point at files that exist.</li>
+<li>The library versions used for the compile are written down (compile_report.json).</li>
+<li>The guide already warns about the screen&#x27;s pin strip, the charger resistor and screws in brittle resin.</li>
+</ul><h2>Not checked</h2><ul>
+<li>Nothing was printed or assembled. No board was flashed.</li>
+<li>The firmware was not compiled in this check; the shipped files were compared with their recorded hashes only.</li>
+<li>Radio range between two pets, battery life, the power path on a bench.</li>
+</ul><h2>The raw output</h2>
+<ul><li><a href="data/clink-first-pass.md">First pass, as the script wrote it</a> (<a href="data/clink-first-pass.json">JSON</a>)</li><li><a href="data/clink-measured.json">Every solid and every gap measured in the assembly file</a></li></ul>
+<p class="small">Found a mistake in this report? <a href="https://github.com/juw12/buildchecked/issues/new">Say so</a>. Corrections are made in the open.</p>
+</main>
+<footer>
+<div class="wrap">
+<p>BuildChecked is a working name. Checks are made by Juwen Lie, a mechanical engineer in Batam, Indonesia
+(<a href="https://github.com/juw12">github.com/juw12</a>). The script and every sample report are public:
+<a href="https://github.com/juw12/buildchecked">github.com/juw12/buildchecked</a>.</p>
+<p>A build check reads files. It does not print, assemble, test or certify anything, and it is not a safety assessment.</p>
+</div>
+</footer>
+</body>
+</html>

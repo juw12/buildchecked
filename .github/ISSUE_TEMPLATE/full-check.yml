@@ -1,0 +1,38 @@
+name: Ask for a full check
+description: 29 USD for one device, read and signed by an engineer. Paid checks are not open yet; this asks for a slot.
+title: "Full check: "
+labels: ["full-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A full check costs 29 USD for one device and is sent within 3 days of your slot. No finding, no fee. One free re-check after you have fixed what was found.
+
+        **Paid checks are not open yet.** This form asks for a slot. Nothing is charged now. You will be told here when checks open, and a payment link is sent only once your slot is confirmed.
+  - type: input
+    id: repository
+    attributes:
+      label: Link to the repository
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: textarea
+    id: device
+    attributes:
+      label: What is the device, and who is meant to build it?
+    validations:
+      required: true
+  - type: textarea
+    id: worry
+    attributes:
+      label: What are you least sure about?
+      description: Optional. A fit, a part, a step in the guide.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Before you send
+      options:
+        - label: The repository is public. No mains voltage in the device.
+          required: true
+        - label: I understand that nothing is printed, assembled or tested, and that the report may be published as a sample only if I agree to it later.
+          required: true

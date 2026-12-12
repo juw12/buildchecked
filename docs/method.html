@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is checked, and how | BuildChecked</title>
+<meta name="description" content="The checks behind a BuildChecked report: what the free script looks at, what the full check adds, how sure each finding is, and what is not checked.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="mark" href="index.html">BuildChecked</a>
+<nav aria-label="Pages">
+<a href="index.html#samples">Sample reports</a>
+<a href="method.html">What is checked</a>
+<a href="index.html#price">Price</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+
+<h1>What is checked, and how</h1>
+<p class="lead">Every check is something you could repeat yourself. The script is public, and each sample report
+links the raw output it was written from.</p>
+<p class="scope">Public repositories only. The script reads your files and runs none of your code.</p>
+
+<h2>The free first pass</h2>
+<p>One script, standard-library Python, in <a href="https://github.com/juw12/buildchecked/blob/main/tools/buildcheck.py"><code>tools/buildcheck.py</code></a>.
+Run it yourself with <code>python tools/buildcheck.py your-folder</code>.</p>
+<table>
+<thead><tr><th>Check</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Print files are closed surfaces</td><td>Every STL is read; every edge must be shared by exactly two triangles.</td></tr>
+<tr><td>Print files fit a printer</td><td>The bounding size is compared with a 180 mm bed and with a Form 3 class resin printer (145 x 145 x 185 mm).</td></tr>
+<tr><td>Named files exist</td><td>Every file name in your Markdown, CSV and text files is looked up in the repository.</td></tr>
+<tr><td>Parts list</td><td>Lines without a link are counted, and lines whose price is marked as an estimate.</td></tr>
+<tr><td>Guide, licence, firmware</td><td>Looked for by name. Firmware build files are listed; nothing is compiled.</td></tr>
+</tbody>
+</table>
+<p>The script is strict and sometimes wrong. A file name written as an example counts as missing. A parts list inside a
+long guide is not found. The first pass says what it saw; the full check says what it means.</p>
+
+<h2>The full check</h2>
+<table>
+<thead><tr><th>Check</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Build guide</td><td>Read from the first step to the last as a first builder: every step that needs something the page has not given is a finding.</td></tr>
+<tr><td>Fit</td><td>If there is an assembly STEP file, every solid is measured again with
+<a href="https://github.com/juw12/buildchecked/blob/main/tools/measure_step.py"><code>tools/measure_step.py</code></a>: the smallest gap between each pair of neighbours, and any shared volume. The results are compared with what your documents claim.</td></tr>
+<tr><td>Parts against the space drawn for them</td><td>The size your model allows for a bought part is compared with a maker's datasheet for that part. The source is named in the finding.</td></tr>
+<tr><td>Wiring and pins</td><td>The wiring in your guide or sketch is read against the chip's datasheet: pins that cannot do what they are asked, parts left powered in sleep, readings taken through a weak source.</td></tr>
+<tr><td>Firmware files</td><td>Shipped binaries are compared with their recorded hashes when a record exists. Firmware is not compiled.</td></tr>
+</tbody>
+</table>
+
+<h2>How sure</h2>
+<p>Each finding carries its own line. High means it was measured or counted in your files. Medium means it rests on a
+datasheet or on usual practice and nothing was measured. Low means only a build will tell. A source read through a
+search tool and not opened by the checker is marked as such.</p>
+
+<h2>Who does the work</h2>
+<p>The first pass is the script. For a full check the scripts are run, an AI assistant helps read the files, and
+Juwen Lie, a mechanical engineer, reads the result, corrects it and signs it. A report is not sent before he has
+signed it. The three samples are marked as drafts until then.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Nothing is printed, assembled, flashed or measured on a bench.</li>
+<li>Prices and stock are not looked up.</li>
+<li>No safety, radio or compliance assessment. Devices with mains voltage are not taken.</li>
+<li>A clean report means nothing was found in the files. It does not mean the device works.</li>
+</ul>
+<div class="actions">
+<a class="button primary" href="https://github.com/juw12/buildchecked/issues/new?template=free-pass.yml">Run the free first pass</a>
+<a class="button" href="https://github.com/juw12/buildchecked/issues/new?template=full-check.yml">Ask for a full check</a>
+</div>
+
+</main>
+<footer>
+<div class="wrap">
+<p>BuildChecked is a working name. Checks are made by Juwen Lie, a mechanical engineer in Batam, Indonesia
+(<a href="https://github.com/juw12">github.com/juw12</a>). The script and every sample report are public:
+<a href="https://github.com/juw12/buildchecked">github.com/juw12/buildchecked</a>.</p>
+<p>A build check reads files. It does not print, assemble, test or certify anything, and it is not a safety assessment.</p>
+</div>
+</footer>
+</body>
+</html>

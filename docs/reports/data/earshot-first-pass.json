@@ -1,0 +1,313 @@
+{
+  "files": 35,
+  "findings": [
+    "docs/parts.csv: 13 of 13 lines have no link to a shop or a datasheet (for example: 1 ESP32-C3 SuperMini; 2 OLED 0.96 inch SSD1306 I2C 128x64, 4 pin).",
+    "docs/parts.csv: 8 of 13 lines carry a price marked as an estimate or not looked up.",
+    "BUILD.md is named in README.md, docs/parts.csv but is not in this repository."
+  ],
+  "ok": [
+    "16 of 16 STL files are closed surfaces."
+  ],
+  "notes": [
+    "No separate build guide; the README has a build section.",
+    "Firmware found (firmware/earshot/earshot.ino). Nothing is compiled in the first pass."
+  ],
+  "inventory": {
+    "meshes": [
+      "cad/out/earshot_lid_form3.stl",
+      "cad/out/earshot_lid_in_place.stl",
+      "cad/out/earshot_lid_print.stl",
+      "cad/out/earshot_tub_form3.stl",
+      "cad/out/earshot_tub_print.stl",
+      "cad/out/part_battery.stl",
+      "cad/out/part_charger.stl",
+      "cad/out/part_esp32_board.stl",
+      "cad/out/part_led.stl",
+      "cad/out/part_led_chip.stl",
+      "cad/out/part_microphone.stl",
+      "cad/out/part_motor.stl",
+      "cad/out/part_oled_board.stl",
+      "cad/out/part_oled_glass.stl",
+      "cad/out/part_touch_pad.stl",
+      "cad/out/part_usb_socket.stl"
+    ],
+    "cad": [
+      "cad/out/earshot_assembly.step",
+      "cad/out/earshot_lid.step",
+      "cad/out/earshot_tub.step"
+    ],
+    "sketches": [
+      "firmware/earshot/earshot.ino"
+    ],
+    "build_files": [],
+    "guides": [],
+    "parts_lists": [
+      "docs/parts.csv"
+    ],
+    "licence": [
+      "LICENSE"
+    ]
+  },
+  "meshes": {
+    "cad/out/earshot_lid_form3.stl": {
+      "triangles": 1216,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        36.6,
+        72.79,
+        50.97
+      ],
+      "volume_ml": 6.48,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/earshot_lid_in_place.stl": {
+      "triangles": 1216,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        36.6,
+        86.8,
+        8.7
+      ],
+      "volume_ml": 6.48,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/earshot_lid_print.stl": {
+      "triangles": 1216,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        36.6,
+        86.8,
+        8.7
+      ],
+      "volume_ml": 6.48,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/earshot_tub_form3.stl": {
+      "triangles": 2852,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        36.6,
+        78.33,
+        60.35
+      ],
+      "volume_ml": 12.9,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/earshot_tub_print.stl": {
+      "triangles": 2852,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        36.6,
+        86.8,
+        13.6
+      ],
+      "volume_ml": 12.9,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_battery.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        31.0,
+        42.0,
+        6.5
+      ],
+      "volume_ml": 8.46,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_charger.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        17.0,
+        26.0,
+        4.5
+      ],
+      "volume_ml": 1.99,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_esp32_board.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        18.0,
+        22.52,
+        1.0
+      ],
+      "volume_ml": 0.41,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_led.stl": {
+      "triangles": 164,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        10.0,
+        9.97,
+        1.6
+      ],
+      "volume_ml": 0.13,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_led_chip.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        5.0,
+        5.0,
+        1.6
+      ],
+      "volume_ml": 0.04,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_microphone.stl": {
+      "triangles": 164,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        14.0,
+        13.96,
+        2.8
+      ],
+      "volume_ml": 0.43,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_motor.stl": {
+      "triangles": 164,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        10.0,
+        9.97,
+        2.7
+      ],
+      "volume_ml": 0.21,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_oled_board.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        27.3,
+        27.8,
+        2.4
+      ],
+      "volume_ml": 1.82,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_oled_glass.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        26.7,
+        19.26,
+        1.5
+      ],
+      "volume_ml": 0.77,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_touch_pad.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        15.0,
+        10.5,
+        2.2
+      ],
+      "volume_ml": 0.35,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "cad/out/part_usb_socket.stl": {
+      "triangles": 12,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        8.94,
+        8.3,
+        3.26
+      ],
+      "volume_ml": 0.24,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "docs/parts.csv",
+      "lines": 13,
+      "lines_without_link": 13,
+      "lines_marked_estimate": 8,
+      "examples_without_link": [
+        "1 ESP32-C3 SuperMini",
+        "2 OLED 0.96 inch SSD1306 I2C 128x64, 4 pin",
+        "3 TTP223 touch module",
+        "4 TP4056 Type-C charger module with protection (6 pads)"
+      ]
+    }
+  ],
+  "missing_references": {
+    "BUILD.md": [
+      "README.md",
+      "docs/parts.csv"
+    ]
+  }
+}

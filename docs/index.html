@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildChecked: can a stranger build your device from your files?</title>
+<meta name="description" content="A build check for small open hardware projects: a free first pass by script, and a 29 USD full check read and signed by an engineer. Three sample reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="mark" href="index.html">BuildChecked</a>
+<nav aria-label="Pages">
+<a href="index.html#samples">Sample reports</a>
+<a href="method.html">What is checked</a>
+<a href="index.html#price">Price</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+
+<h1>Can a stranger build your device from your files?</h1>
+<p class="lead">Send the link to your public repository. You get back a short report: what would stop a first build,
+where it is, and how to fix it.</p>
+<p class="scope">A build check reads files. Nothing is printed, assembled or tested.</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/juw12/buildchecked/issues/new?template=free-pass.yml">Run the free first pass</a>
+<a class="button" href="https://github.com/juw12/buildchecked/issues/new?template=full-check.yml">Ask for a full check</a>
+</div>
+<p class="small">Both open a form on GitHub. You need a GitHub account and a public repository.</p>
+
+<h2>Who it is for</h2>
+<p>People who publish a small device for others to build: a printed shell, boards bought off the shelf, a parts list,
+firmware for an Arduino or ESP32 class board. If your project is a circuit board design, a machine or anything
+that carries mains voltage, this is the wrong check.</p>
+
+<h2>Two steps</h2>
+<div class="two">
+<div>
+<h3>Free first pass</h3>
+<p>A script, done in minutes, answered on your GitHub form.</p>
+<ul>
+<li>Each print file: a closed surface or not, its size, whether it fits common printers</li>
+<li>Files your documents name that are not in the repository</li>
+<li>Parts list lines with no link, and prices marked as estimates</li>
+<li>A build guide, a licence and firmware build files: there or not</li>
+</ul>
+<p class="small">Nothing is compiled and no stock is looked up in the first pass.</p>
+</div>
+<div>
+<h3>Full check</h3>
+<p>Read by an engineer, sent within 3 days.</p>
+<ul>
+<li>The build guide walked step by step for what a first builder is not told</li>
+<li>The assembly measured again: every gap between neighbouring parts, any overlap</li>
+<li>The parts list read for parts that do not fit the space drawn for them</li>
+<li>Wiring and pin choices read against the datasheets</li>
+</ul>
+<p class="small">Each finding says where, what, the fix and how sure. The report is signed.</p>
+</div>
+</div>
+
+<h2 id="samples">Three sample reports</h2>
+<p>The checker's own three designs, checked the way yours would be. None of them came out clean.</p>
+<table>
+<thead><tr><th>Device</th><th>What it is</th><th class="num">Findings</th></tr></thead>
+<tbody>
+<tr><td><a href="reports/earshot.html">Earshot</a></td><td>A sound-dose tag for a bag strap: ESP32-C3, microphone, small screen, resin shell</td><td class="num">6</td></tr>
+<tr><td><a href="reports/thrum.html">Thrum</a></td><td>A screenless health band: so far a fit model of the pod and its band cradle, three resin parts</td><td class="num">5</td></tr>
+<tr><td><a href="reports/clink.html">Clink</a></td><td>A cat-shaped pocket pet with a small screen: ESP32-C3, printed shell, firmware, build guide</td><td class="num">2</td></tr>
+</tbody>
+</table>
+<p class="small">The samples are drafts until they are signed; each says so at the top.</p>
+
+<h2 id="price">Price</h2>
+<p><span class="price">29 USD</span> for a full check of one device. The first pass is free.</p>
+<ul>
+<li>No finding, no fee.</li>
+<li>One free re-check after you have fixed what was found.</li>
+<li>No share of your sales, no listing fee, no subscription.</li>
+<li>One full check a day, in the order the requests come in.</li>
+</ul>
+<p>Paid checks are not open yet. Ask for a slot and you will be told when they are. Nothing is charged until then,
+and a payment link is sent only once your slot is confirmed.</p>
+
+<h2>What it is not</h2>
+<ul>
+<li>Not a test: nothing is printed, assembled, flashed or measured on a bench.</li>
+<li>Not a certificate, and not a safety or compliance assessment.</li>
+<li>Not a promise that the device works. It is one engineer's reading of your files, with the reasons shown.</li>
+</ul>
+<p><a href="method.html">What is checked, and how</a></p>
+
+</main>
+<footer>
+<div class="wrap">
+<p>BuildChecked is a working name. Checks are made by Juwen Lie, a mechanical engineer in Batam, Indonesia
+(<a href="https://github.com/juw12">github.com/juw12</a>). The script and every sample report are public:
+<a href="https://github.com/juw12/buildchecked">github.com/juw12/buildchecked</a>.</p>
+<p>A build check reads files. It does not print, assemble, test or certify anything, and it is not a safety assessment.</p>
+</div>
+</footer>
+</body>
+</html>

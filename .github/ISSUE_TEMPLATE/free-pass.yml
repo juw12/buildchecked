@@ -1,0 +1,23 @@
+name: Free first pass
+description: A script reads your public repository and answers here in a few minutes.
+title: "First pass: "
+labels: ["free-pass"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the link to your public repository. A script reads the files and writes its findings as a comment on this form, usually within a few minutes. It runs none of your code. What it looks at: https://juw12.github.io/buildchecked/method.html
+  - type: input
+    id: repository
+    attributes:
+      label: Link to the repository
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: The repository is public, and the findings may be posted here in the open.
+          required: true

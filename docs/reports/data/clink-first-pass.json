@@ -1,0 +1,103 @@
+{
+  "files": 77,
+  "findings": [
+    "clink/docs/prototype_kit_x2.csv: 8 of 13 lines have no link to a shop or a datasheet (for example: 6 SW-18010P spring vibration switch; 7 Coin vibration motor 1027, 3 V (optional)).",
+    "clink/docs/prototype_kit_x2.csv: 8 of 13 lines carry a price marked as an estimate or not looked up."
+  ],
+  "ok": [
+    "2 of 2 STL files are closed surfaces.",
+    "Build guide found: clink/docs/BUILD.md.",
+    "Every document, print file and path the documents name is in the repository."
+  ],
+  "notes": [
+    "compiler.cpp is named in clink/docs/BUILD.md but is not in this repository (a bare file name: it may be a tool or a file from elsewhere).",
+    "slop_check.py is named in clink/design.md but is not in this repository (a bare file name: it may be a tool or a file from elsewhere).",
+    "Firmware found (clink/firmware/clink_pet/clink_pet.ino). Nothing is compiled in the first pass."
+  ],
+  "inventory": {
+    "meshes": [
+      "clink/cad/out/clink_lid_print.stl",
+      "clink/cad/out/clink_tub_print.stl"
+    ],
+    "cad": [
+      "clink/cad/out/clink_assembly.step",
+      "clink/cad/out/clink_lid.step",
+      "clink/cad/out/clink_tub.step"
+    ],
+    "sketches": [
+      "clink/firmware/clink_pet/clink_pet.ino"
+    ],
+    "build_files": [],
+    "guides": [
+      "clink/docs/BUILD.md"
+    ],
+    "parts_lists": [
+      "clink/docs/order_x2.md",
+      "clink/docs/prototype_kit_x2.csv"
+    ],
+    "licence": [
+      "LICENSE"
+    ]
+  },
+  "meshes": {
+    "clink/cad/out/clink_lid_print.stl": {
+      "triangles": 4720,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        45.6,
+        48.3,
+        5.2
+      ],
+      "volume_ml": 3.75,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    },
+    "clink/cad/out/clink_tub_print.stl": {
+      "triangles": 3436,
+      "closed": true,
+      "open_edges": 0,
+      "size_mm": [
+        45.6,
+        47.72,
+        17.5
+      ],
+      "volume_ml": 8.8,
+      "fits": {
+        "180 x 180 x 180 mm bed (small desktop printers)": true,
+        "145 x 145 x 185 mm (Formlabs Form 3 class resin printer)": true
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "clink/docs/order_x2.md",
+      "lines": 12,
+      "lines_without_link": 0,
+      "lines_marked_estimate": 0,
+      "examples_without_link": []
+    },
+    {
+      "file": "clink/docs/prototype_kit_x2.csv",
+      "lines": 13,
+      "lines_without_link": 8,
+      "lines_marked_estimate": 8,
+      "examples_without_link": [
+        "6 SW-18010P spring vibration switch",
+        "7 Coin vibration motor 1027, 3 V (optional)",
+        "8 Slide switch SS12D00",
+        "9 S8050 NPN, 2 x 1N5817, resistors 1 k, 10 k, 10 k"
+      ]
+    }
+  ],
+  "missing_references": {
+    "compiler.cpp": [
+      "clink/docs/BUILD.md"
+    ],
+    "slop_check.py": [
+      "clink/design.md"
+    ]
+  }
+}
