@@ -15,7 +15,7 @@ safety assessment.
 
 ## Sample reports
 
-The checker's own three designs, checked from their public files on 12 Dec 2026. They are drafts until signed.
+The checker's own three designs, checked from their public files on 12 Dec 2026. Juwen Lie reviewed and signed off on all three reports on 14 Dec 2026.
 
 | Device | Findings | Report |
 |---|---|---|
